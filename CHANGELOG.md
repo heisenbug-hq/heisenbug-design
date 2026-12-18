@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/heisenbug-hq/heisenbug-design/compare/v0.3.0...v0.4.0) (2026-12-18)
+
+
+### Features
+
+* add the organization marks, the verified badge and two colour aliases ([#24](https://github.com/heisenbug-hq/heisenbug-design/issues/24)) ([1769952](https://github.com/heisenbug-hq/heisenbug-design/commit/1769952e2739da38e9d9273c5d637018707c626a))
+
 ## [0.3.0](https://github.com/heisenbug-hq/heisenbug-design/compare/v0.2.0...v0.3.0) (2026-11-16)
 
 
