@@ -15,7 +15,7 @@ Heisenbug Design bundles the third-party works below. The full license text of e
   > THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 - Some Lucide icons derive from the Feather project, Copyright (c) 2013-present Cole Bemis, under the MIT License. In this pack they are `arrow-down`, `arrow-left`, `arrow-up`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `code`, `command`, `compass`, `corner-down-right`, `download`, `external-link`, `info`, `italic`, `link`, `lock`, `log-out`, `plus`, `search`, `smartphone`, `trash-2`, `upload` and `x`. The MIT text is in `icons/LICENSE-lucide.txt`.
-- The six status glyphs in `icons/status/` are Heisenbug's own and are covered by `LICENSE`.
+- The six status glyphs in `icons/status/` and the Verified brand badge in `icons/marks/` are Heisenbug's own and are covered by `LICENSE`.
 
 ## Geist
 

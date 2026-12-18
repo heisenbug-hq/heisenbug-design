@@ -23,6 +23,7 @@ const PACK_ENTRIES = [
   "icon.mjs",
   "icons",
   "manifest.json",
+  "marks",
   "sprite.svg",
   "status",
 ];
@@ -143,6 +144,10 @@ export async function checkIcons(
   );
   const names = Object.values(manifest.icons ?? {}).flat();
   const glyphs = manifest.statusGlyphs?.items ?? [];
+  const marks = manifest.marks?.items ?? [];
+  if (!marks.length) errors.push("manifest: expected at least one mark");
+  if (new Set(marks.map((mark) => mark.name)).size !== marks.length)
+    errors.push("manifest: duplicate mark names");
   if (new Set(names).size !== names.length)
     errors.push("manifest: duplicate icon names");
   if (names.length !== ICON_COUNT || manifest.count !== ICON_COUNT)
@@ -156,7 +161,8 @@ export async function checkIcons(
 
   const icons = await svgNames(join(root, "icons"));
   const status = await svgNames(join(root, "status"));
-  for (const entry of [...icons.other, ...status.other])
+  const markFiles = await svgNames(join(root, "marks"));
+  for (const entry of [...icons.other, ...status.other, ...markFiles.other])
     errors.push(`icons: unexpected non-SVG file ${entry}`);
   compare(
     "icons/icons",
@@ -171,6 +177,16 @@ export async function checkIcons(
     errors,
   );
 
+  compare(
+    "icons/marks",
+    marks.map((mark) => `${mark.name}.svg`),
+    markFiles.svgs,
+    errors,
+  );
+  for (const mark of marks)
+    if (mark.file !== `${mark.name}.svg`)
+      errors.push(`manifest: mark ${mark.name} has an unexpected file name`);
+
   tokensCss ??= render(await readTokens()).tokens;
   for (const glyph of glyphs)
     if (!tokensCss.includes(`${glyph.colourToken}:`))
@@ -181,6 +197,7 @@ export async function checkIcons(
   const files = [
     ...icons.svgs.map((name) => `icons/${name}`),
     ...status.svgs.map((name) => `status/${name}`),
+    ...markFiles.svgs.map((name) => `marks/${name}`),
     "sprite.svg",
   ];
   for (const file of files) {
@@ -200,6 +217,7 @@ export async function checkIcons(
         [
           ...names.map((name) => `hb-${name}`),
           ...glyphs.map((glyph) => `hb-status-${glyph.id}`),
+          ...marks.map((mark) => `hb-mark-${mark.name}`),
         ],
         Array.from(document.getElementsByTagName("symbol")).map((symbol) =>
           symbol.getAttribute("id"),
@@ -231,7 +249,7 @@ if (import.meta.main) {
       process.exitCode = 1;
     } else
       console.log(
-        `Icon pack matches its manifest (${ICON_COUNT} icons, ${GLYPH_COUNT} status glyphs); every SVG parses and uses currentColor only; sprite icons set no stroke-width and match the generator`,
+        `Icon pack matches its manifest (${ICON_COUNT} icons, ${GLYPH_COUNT} status glyphs and organization marks); every SVG parses and uses currentColor only; sprite icons set no stroke-width and match the generator`,
       );
   }
 }

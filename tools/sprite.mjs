@@ -2,7 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-// Builds icons/sprite.svg from icons/icons/*.svg and icons/status/*.svg.
+// Builds icons/sprite.svg from the Lucide, status and marks families.
 // Icon symbols carry no stroke-width: the consumer sets it on the wrapping
 // <svg> (2.25, 1.8 or 1.5 for 16, 20 or 24 px). Status symbols keep their own.
 const ROOT = fileURLToPath(new URL("../icons/", import.meta.url));
@@ -26,6 +26,14 @@ export async function buildSprite(root = ROOT) {
     );
     symbols.push(
       `<symbol id="hb-status-${glyph.id}" viewBox="${attribute("viewBox")}">${inner}</symbol>`,
+    );
+  }
+  for (const mark of manifest.marks.items) {
+    const { attribute, inner } = parts(
+      await readFile(join(root, "marks", mark.file), "utf8"),
+    );
+    symbols.push(
+      `<symbol id="hb-mark-${mark.name}" viewBox="${attribute("viewBox")}" fill="${attribute("fill")}">${inner}</symbol>`,
     );
   }
   for (const name of Object.values(manifest.icons).flat()) {

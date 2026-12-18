@@ -163,5 +163,16 @@
       }
     ]
   },
+  "marks": {
+    "items": [
+      {
+        "name": "verified-badge",
+        "file": "verified-badge.svg",
+        "grid": 16,
+        "accessibleName": "Verified by Heisenbug",
+        "rule": "Always pair with the organization name."
+      }
+    ]
+  },
   "notIcons": ["The brand mark", "Status glyphs", "Emoji", "Flags"]
 }

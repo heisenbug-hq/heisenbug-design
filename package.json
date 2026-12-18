@@ -41,6 +41,7 @@
     "./icons/icon.mjs": "./icons/icon.mjs",
     "./icons/*.svg": "./icons/icons/*.svg",
     "./status/*.svg": "./icons/status/*.svg",
+    "./marks/*.svg": "./icons/marks/*.svg",
     "./brand/svg/heisenbug-lockup-dark.svg": "./brand/svg/heisenbug-lockup-dark.svg",
     "./brand/svg/heisenbug-lockup-light.svg": "./brand/svg/heisenbug-lockup-light.svg",
     "./brand/svg/heisenbug-mark-dark.svg": "./brand/svg/heisenbug-mark-dark.svg",

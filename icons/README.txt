@@ -3,7 +3,8 @@ Heisenbug icons v1.1.0 (adds the menu icon and the not-planned status glyph) (20
 Contents
   icons/            67 Lucide icons (v1.66.0, ISC licence), 24 px grid, currentColor
   status/           the six status glyphs: open, in-progress, fixed, duplicate, not-planned, pending
-  sprite.svg        all of the above as <symbol id="hb-NAME"> and <symbol id="hb-status-ID">
+  marks/            the Verified brand badge, 16 px grid, currentColor
+  sprite.svg        Lucide, status and mark symbols use hb-NAME, hb-status-ID and hb-mark-NAME
   icon.mjs          helper that renders an icon at 16, 20 or 24 px with the standard stroke
   manifest.json     names by group and the rules, machine readable
   LICENSE-lucide.txt
@@ -27,6 +28,7 @@ The rules
      36 px (desktop) or 44 px (phone) hit area. Decorative icons are aria-hidden.
   5. The set is closed. A new icon is added by its Lucide name, in a pull request, with the reason.
   6. Status glyphs are a separate family of exactly six shapes. Always show a text label nearby.
-  7. Never use the brand mark, emoji or flags as icons.
+  7. Always pair the Verified brand badge with the organization name.
+  8. Never use the brand mark, emoji or flags as icons.
 
 Flutter: the same names and numbers apply. A Flutter port of the set was not checked.

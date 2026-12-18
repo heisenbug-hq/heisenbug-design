@@ -1,6 +1,6 @@
 # UI standards (locked and proposed)
 
-2026-10-31, moved into the repository 2026-11-02. Boards AA to AT in the "Heisenbug logo options" canvas. Locked means agreed with the owner and recorded here; proposed means drafted and awaiting a decision. Canonical copy lives in `heisenbug-design`; other repositories keep a synced copy.
+2026-10-31, moved into the repository 2026-11-02. Boards AA to AT and boards AW to BD in the "Heisenbug logo options" canvas. Locked means agreed with the owner and recorded here; proposed means drafted and awaiting a decision. Canonical copy lives in `heisenbug-design`; other repositories keep a synced copy.
 
 ## Locked
 
@@ -73,6 +73,24 @@ A report is an observation, not a post. Elements: Same here and Can't reproduce 
 - **Reopening:** any signed-in account can reopen a closed issue by adding a fresh observation (Same here with a version and device) that shows it still happens. Reopening without new evidence is not offered.
 - **If contested:** if a maintainer closes it again, a maintainer decides; the issue then stays closed until a maintainer reopens it, and further observations are still recorded and visible on it.
 - **To settle when it is built:** whether the fresh observation must be on a newer version than the one the issue was closed on (suggested: yes for Fixed, no for Not planned), and how many reopenings are allowed before the issue is locked to maintainers.
+
+## Decided: organization marks (2026-11-22)
+
+Boards AW and AX with phone views AY, BA, AZ and BB, and board BC (the org page) with phone view BD. Three small marks tell people which organization someone belongs to and whether Heisenbug confirmed it.
+
+**Org tag (decided: the Plate).** A tile that sits beside a person who belongs to an organization. A rounded square, radius 3 px at 16 and 20 px and 4 px at 24 px, outline in the control-border colour. With a logo the fill is the raised colour; with no logo the fill is the selected colour and the org's first letter sits in it (Geist 600, text 2, about 60 percent of the tile). Always a tile, never a circle: avatars are round, so the tile cannot be taken for a second person. Logo colours belong to each org and are not interface tokens. Sizes 16, 20 and 24 px only.
+
+**Heisenbug verified badge (decided: the squircle with a negative tick).** Heisenbug's own badge for organizations that staff confirmed are the real company or product. A solid squircle in the text colour with a normal tick cut out, so one drawing works on dark and light and on any tinted ground. Shown wherever the org name appears (issue author row, comment header, org page header, member list), after the name, at 12, 14, 16 or 20 px. Never red, green or blue, never a scalloped seal. Accessible name: "Verified by Heisenbug"; when it sits next to the org name as decoration it is `aria-hidden`. Fixed is also a tick, so the two are told apart by construction (a solid shape with a hole, where Fixed is a ring with a tick drawn inside), colour (text colour, never green), place (after an org name, never beside a status word), and because Fixed always carries the word Fixed. Not chosen, and not to be built: circle, rounded square, stacked plates and the dot-slash tick (the breakpoint dot and a slab cut out so they read as a tick, which was abstract below 20 px).
+
+**Verified domain tag (decided: the hairline tag).** The word "Verified" in a small hairline tag (4 px radius, control-border outline, text 3, Geist 500 at 11 px), shown only on the org profile after a domain the organization has proved it owns, and in org settings next to the verification status. No icon, so it cannot be mistaken for the badge. A domain that is not verified shows no tag. Screen readers hear "Verified domain" (the word "domain" is visually hidden inside the tag). A domain the org lists but has not verified is still shown on the public page, as plain text with no tag and no warning; the tag is the only signal, so a plain domain never counts as verified.
+
+**The two marks are independent.** An org can have the badge, the verified domain, both or neither (board BC).
+
+**No new colour tokens.** The `verified-badge` alias points to the text colour. The `domain-tag` alias points to text 3 for the word. The tag outline uses the existing control-border token.
+
+**Checks run.** axe-core on all new boards at 390 px with no violations, no horizontal scroll, no emoji or dashes in board text, greyscale test, enlarged comparison with the Fixed shape. Not covered: a real screen reader or device, real org logos in the tile, and whether the squircle reads as different from a circle at 12 to 14 px.
+
+**Open.** How domain verification works (a DNS record or a file on the domain) and its settings screen, which is not designed; whether an unverified domain is a link or plain text; logo upload and crop to the tile (square, minimum size, safe area, logos with a light background on dark); whether the badge needs a "What is this?" link.
 
 ## Checks run on the boards (2026-10-31)
 

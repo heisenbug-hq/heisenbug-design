@@ -30,22 +30,44 @@ export function splitThemes(tokens, label) {
 }
 export function validate(tokens) {
   const colors = splitThemes(tokens.colors, "colors");
-  for (const values of Object.values(colors)) {
-    for (const value of Object.values(values)) {
-      if (!/^#[\da-f]{6}$/i.test(value))
-        throw new Error(`Invalid color: ${value}`);
-    }
-  }
-  return colors;
+  return Object.fromEntries(
+    themes.map((theme) => {
+      const values = colors[theme];
+      const resolved = new Map();
+      const resolving = new Set();
+      function resolve(name) {
+        if (resolved.has(name)) return resolved.get(name);
+        if (resolving.has(name))
+          throw new Error(`Circular color reference: ${name}-${theme}`);
+        resolving.add(name);
+        const value = values[name];
+        const color = /^#[\da-f]{6}$/i.test(value)
+          ? value
+          : resolve(colorReference(value, theme, values));
+        resolving.delete(name);
+        resolved.set(name, color);
+        return color;
+      }
+      return [
+        theme,
+        Object.fromEntries(
+          Object.keys(values).map((name) => [name, resolve(name)]),
+        ),
+      ];
+    }),
+  );
 }
-function componentValue(value, theme, colors) {
-  if (typeof value !== "string")
-    throw new Error("Component values must be references");
-  const match = value.match(/^\{colors\.([a-z][a-z0-9-]*)-(dark|light)\}$/);
-  if (!match || match[2] !== theme || !(match[1] in colors[theme])) {
-    throw new Error(`Unresolved or cross-theme reference: ${value}`);
+function colorReference(value, theme, colors) {
+  const match =
+    typeof value === "string"
+      ? value.match(/^\{colors\.([a-z][a-z0-9-]*)-(dark|light)\}$/)
+      : null;
+  if (!match || match[2] !== theme || !Object.hasOwn(colors, match[1])) {
+    throw new Error(
+      `Invalid color or unresolved cross-theme reference: ${value}`,
+    );
   }
-  return `var(--hb-color-${match[1]})`;
+  return match[1];
 }
 export function render(tokens) {
   const colors = validate(tokens);
@@ -100,7 +122,7 @@ export function render(tokens) {
           (letter) => `-${letter.toLowerCase()}`,
         );
         lines.push(
-          `  --hb-component-${name}-${kebab}: ${componentValue(value, theme, colors)};`,
+          `  --hb-component-${name}-${kebab}: var(--hb-color-${colorReference(value, theme, colors[theme])});`,
         );
       }
     }

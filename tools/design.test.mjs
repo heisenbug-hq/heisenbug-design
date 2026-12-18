@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
-import { frontMatter, render } from "./tokens.mjs";
+import { frontMatter, render, validate } from "./tokens.mjs";
 import { contrast, checkPairs } from "./contrast.mjs";
 import { checkDrift } from "./drift.mjs";
 import { inspect } from "./guards.mjs";
@@ -25,10 +25,8 @@ describe("token build", () => {
     expect(blocks).toHaveLength(2);
     const names = blocks.map(([, theme, block]) => {
       expect(block).toContain(`color-scheme: ${theme}`);
-      for (const [key, value] of Object.entries(tokens.colors).filter(([key]) =>
-        key.endsWith(`-${theme}`),
-      )) {
-        const line = `--hb-color-${key.replace(/-(dark|light)$/, "")}: ${value};`;
+      for (const [key, value] of Object.entries(validate(tokens)[theme])) {
+        const line = `--hb-color-${key}: ${value};`;
         expect(block.split(line)).toHaveLength(2);
       }
       return [...block.matchAll(/(--hb-[\w-]+):/g)].map((m) => m[1]).sort();
@@ -64,6 +62,22 @@ describe("token build", () => {
   ])("rejects unresolved reference %s", (reference) => {
     const input = clone();
     input.components["button-primary-dark"].textColor = reference;
+    expect(() => render(input)).toThrow("reference");
+  });
+  it("resolves organization mark aliases in both themes", () => {
+    const colors = validate(tokens);
+    for (const theme of ["dark", "light"]) {
+      expect(colors[theme]["verified-badge"]).toBe(colors[theme].text);
+      expect(colors[theme]["domain-tag"]).toBe(colors[theme]["text-3"]);
+    }
+  });
+  it.each([
+    "{colors.missing-dark}",
+    "{colors.text-light}",
+    "{colors.verified-badge-dark}",
+  ])("rejects an invalid color alias %s", (reference) => {
+    const input = clone();
+    input.colors["verified-badge-dark"] = reference;
     expect(() => render(input)).toThrow("reference");
   });
   it("rejects mismatched component properties", () => {
