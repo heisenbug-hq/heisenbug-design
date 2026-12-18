@@ -143,6 +143,36 @@
       "foreground": "badge-muted",
       "background": "ground",
       "minimum": 4.5
+    },
+    {
+      "foreground": "verified-badge",
+      "background": "ground",
+      "minimum": 3
+    },
+    {
+      "foreground": "verified-badge",
+      "background": "raised",
+      "minimum": 3
+    },
+    {
+      "foreground": "verified-badge",
+      "background": "selected",
+      "minimum": 3
+    },
+    {
+      "foreground": "domain-tag",
+      "background": "ground",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "domain-tag",
+      "background": "raised",
+      "minimum": 4.5
+    },
+    {
+      "foreground": "domain-tag",
+      "background": "selected",
+      "minimum": 4.5
     }
   ]
 }

@@ -29,6 +29,14 @@ Everything on the boards is placeholder content (the sample app is "Lumen Notes"
 | AR | `AR-DocsPhone` | Docs site, phone | M2 docs |
 | W | `W-Final` | Final logo | Reference |
 | Z | `Z-Usage` | Logo usage and Powered by | Reference |
+| AW | `AW-OrgTag` | Org tag (the Plate, decided), with logo and placeholder, 16, 20 and 24 px, dark and light, in context | Orgs |
+| AY, BA | `AY-OrgTagPhone`, `BA-OrgTagPhone2` | Same, phone (two consecutive parts, read in order) | Orgs |
+| AX | `AX-OrgMarks` | Heisenbug verified badge options (V3, the squircle with a negative tick, is decided) and Verified domain tag options (D2, the hairline tag, is decided), against the six status shapes | Orgs, issue and comment headers |
+| AZ, BB | `AZ-OrgMarksPhone`, `BB-OrgMarksPhone2` | Same, phone (two consecutive parts, read in order) | Orgs |
+| BC | `BC-OrgDomain` | The org page with the badge and a verified domain, the four combinations, where each mark shows | Orgs |
+| BD | `BD-OrgDomainPhone` | Same, phone | Orgs |
+
+Build the V3 badge and D2 domain tag shown on AX. The sample organizations are Lumen Labs and Quillbright.
 
 ## Superseded, do not build from
 
@@ -36,4 +44,4 @@ A to T (logo explorations), U, V, X, Y (logo decisions, recorded in `brand/BRAND
 
 ## Export
 
-The PNGs were cut from the canvas PDF export (Export, then "All artboards (.pdf)") at 96 dpi. To refresh a board, export again and replace its PNG; keep the file name. The PDF itself is large and is not kept in the repo.
+The earlier PNGs were cut from the canvas PDF export (Export, then "All artboards (.pdf)") at 96 dpi. For AW to BD, the PNGs were rendered directly from the board sources at 96 dpi (device scale factor 1). The canvas editor limits boards to 8000 px tall, so the long phone views are split in two. To refresh a board, export again and replace its PNG; keep the file name. The PDF itself is large and is not kept in the repo.

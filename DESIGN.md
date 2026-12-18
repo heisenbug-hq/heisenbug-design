@@ -34,6 +34,10 @@ colors:
   status-neutral-light: "#59606A"
   badge-muted-dark: "#9AA1AB"
   badge-muted-light: "#5B616B"
+  verified-badge-dark: "{colors.text-dark}"
+  verified-badge-light: "{colors.text-light}"
+  domain-tag-dark: "{colors.text-3-dark}"
+  domain-tag-light: "{colors.text-3-light}"
 typography:
   ui:
     fontFamily: Geist
@@ -123,6 +127,8 @@ None. No shadows as decoration, no cards that lift on hover, no gradients. Depth
 ## Iconography
 
 Lucide v1.66.0 (ISC), pinned, a **closed set of 67 icons** (pack `heisenbug-icons-v1.1`; names in its `manifest.json`). 24 px grid, rendered only at 16, 20 or 24 px, 1.5 px rendered stroke at every size (viewBox stroke 2.25, 1.8, 1.5), outline only, round caps and joins, `currentColor` in neutral text colours (red only for the open-bug dot). A text label sits next to the icon by default; icon-only buttons need an aria-label, a tooltip and a 36 px (desktop) or 44 px (phone) hit area; decorative icons are `aria-hidden`. Call-to-action links use `chevron-right`, external links `external-link`, Copy as prompt `message-square`. Add an icon only by its Lucide name in a pull request with a reason. Not icons: the brand mark, status shapes, emoji, flags. No emoji anywhere in code or UI.
+
+The Verified badge belongs to the marks family. See [organization marks](docs/ui-standards.md#decided-organization-marks-2026-11-22) for usage.
 
 ## Motion
 
