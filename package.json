@@ -70,7 +70,7 @@
     "prepack": "pnpm build"
   },
   "devDependencies": {
-    "@fontsource/geist": "5.3.1",
+    "@fontsource/geist": "6.0.1",
     "@fontsource/spline-sans-mono": "5.3.1",
     "@google/design.md": "0.5.0",
     "@xmldom/xmldom": "0.9.12",
