@@ -167,8 +167,8 @@ importers:
   .:
     devDependencies:
       '@fontsource/geist':
-        specifier: 5.3.1
-        version: 5.3.1
+        specifier: 6.0.1
+        version: 6.0.1
       '@fontsource/spline-sans-mono':
         specifier: 5.3.1
         version: 5.3.1
@@ -190,8 +190,8 @@ importers:
 
 packages:
 
-  '@fontsource/geist@5.3.1':
-    resolution: {integrity: sha512-6qMzazwZ7/0dEGlaMOdLrTa79YpWIEs/OLQ7OOD2K2dSnAguZj08gcVa6/6rviX7Gp+OLMaUYRpA8xnW37A0+w==}
+  '@fontsource/geist@6.0.1':
+    resolution: {integrity: sha512-h6hGmfEm5lMd8PFJ6+Bc3iR1AydF/LdbhGahs5M9of9eFB/czNxns++zCk+foBsAdkOWTo5+vambtulS179vSg==}
 
   '@fontsource/spline-sans-mono@5.3.1':
     resolution: {integrity: sha512-kGJcjGXhQKNucQFak0HWIxjFynoc6dRHb9TOzzSdRYdOXsH3/dWxGnLQHk+iobY1VL1g4gezux6tpyIOBn8g3w==}
@@ -894,7 +894,7 @@ packages:
 
 snapshots:
 
-  '@fontsource/geist@5.3.1': {}
+  '@fontsource/geist@6.0.1': {}
 
   '@fontsource/spline-sans-mono@5.3.1': {}
 
